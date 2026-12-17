@@ -1,0 +1,79 @@
+# ==============================
+# Environment variables & secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Virtual environments
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# Python cache & compiled files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# Testing & coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ==============================
+# Python build & distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ==============================
+# uv & package caches
+# ==============================
+.uv-cache/
+.cache/
+.python-version
+
+# ==============================
+# AI models & embeddings cache
+# ==============================
+.cache/huggingface/
+huggingface_cache/
+model_cache/
+
+# ==============================
+# IDE & editor settings
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Logs & temporary files
+# ==============================
+*.log
+*.tmp
+*.bak
+logs/
+temp/
+tmp/
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
