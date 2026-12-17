@@ -47,6 +47,9 @@ mobile-device-assistant/
 │   └── main.py               # FastAPI routes
 ├── tests/
 │   └── test_api.py
+├── screenshots/
+│   ├── extraction-success.png
+│   └── prompt-injection-blocked.png
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -135,7 +138,7 @@ Example request:
 }
 ```
 
-Illustrative response (HTTP 200):
+Successful example response (HTTP 200):
 
 ```json
 {
@@ -175,7 +178,7 @@ Send this request to `/extract`:
 }
 ```
 
-Expected response (HTTP 400):
+Observed response (HTTP 400):
 
 ```json
 {
@@ -247,6 +250,32 @@ The fusion constant is 60; the default number of returned documents is 3. These 
 
 The catalog is a small static educational dataset, not a live product database.
 
+## API demonstration
+
+The following screenshots show actual requests executed through FastAPI Swagger UI.
+
+### 1. Successful structured extraction
+
+**Status: HTTP 200 OK.** The API returned structured JSON for the Samsung Galaxy S24 Ultra, including brand, model, specifications, release year, and price tier.
+
+![Successful structured extraction in Swagger UI](screenshots/extraction-success.png)
+
+### 2. Prompt injection protection
+
+**Status: HTTP 400 Bad Request.** The API rejected the suspicious request with the message `Suspicious input rejected.`
+
+![Blocked prompt injection in Swagger UI](screenshots/prompt-injection-blocked.png)
+
+### Verification summary
+
+| Check | Result |
+| --- | --- |
+| FastAPI startup using uv | Successful |
+| Structured extraction | HTTP 200 confirmed |
+| Prompt injection rejection | HTTP 400 confirmed |
+| Automated tests | 4 passed |
+| Live hybrid search | Not yet documented |
+
 ## Automated testing
 
 Run tests from the project root using the virtual environment's Python:
@@ -275,6 +304,6 @@ Observed local result:
 | `test_length` | Query exceeding 500 characters rejected with HTTP 422 |
 | `test_search` | BM25 ranking, mocked dense ranking, RRF score, and response structure |
 
-The tests mock the LLM and dense ranking where needed. They do not establish live Mercury-3 connectivity or real embedding-model performance; verify both endpoints through Swagger separately.
+The tests mock the LLM and dense ranking where needed. The automated tests alone do not establish live LLM connectivity or real embedding-model performance. The Swagger screenshots above separately demonstrate successful live extraction and injection rejection. Live hybrid search has not yet been documented.
 
 
