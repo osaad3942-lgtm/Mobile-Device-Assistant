@@ -277,25 +277,4 @@ Observed local result:
 
 The tests mock the LLM and dense ranking where needed. They do not establish live Mercury-3 connectivity or real embedding-model performance; verify both endpoints through Swagger separately.
 
-## Troubleshooting
 
-| Problem | Solution |
-| --- | --- |
-| `No module named 'openai'` | Run `uv pip install -r requirements.txt` and use `uv run python -m pytest -q`. |
-| `No module named 'app'` | Run tests from the project root with `uv run python -m pytest`, not the bare pytest entry point. |
-| Root URL returns 404 | Open `/docs` instead. |
-| LLM returns 502 | Check the API key, model name, base URL, provider availability, and JSON-mode support. |
-| First search takes longer | Allow the initial embedding-model download to complete. |
-| VS Code import warning | Select `.venv/Scripts/python.exe` as the Python interpreter. |
-
-## Security and limitations
-
-- Store credentials in `.env`; commit only placeholder values in `.env.example`.
-- Input length is limited to 500 characters for both request models.
-- Prompt phrase filtering and delimiters are basic defenses, not comprehensive protection against prompt injection.
-- Pydantic validates structure and types, not factual accuracy of LLM-generated specifications.
-- The project is intended for educational use; production authentication, rate limiting, and a persistent catalog are outside its scope.
-
-## Submission
-
-Push the source code to a GitHub repository and submit the repository link. Before submission, confirm that `.env` and `.venv/` are ignored and verify successful extraction, hybrid search, and blocked injection in Swagger UI. Screenshots of those three cases can be included as optional demo evidence.
